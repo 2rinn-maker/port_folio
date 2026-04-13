@@ -1,0 +1,564 @@
+@font-face {
+    font-family: 'Paperlogy';
+    src: url('/fonts/Paperlogy-3Light.ttf') format('truetype');
+    font-weight: 300;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Paperlogy';
+    src: url('/fonts/Paperlogy-4Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Paperlogy';
+    src: url('/fonts/Paperlogy-6SemiBold.ttf') format('truetype');
+    font-weight: 600;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Paperlogy';
+    src: url('/fonts/Paperlogy-7Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Paperlogy';
+    src: url('/fonts/Paperlogy-9Black.ttf') format('truetype');
+    font-weight: 900;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Montserrat';
+    src: url('/fonts/Montserrat-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Montserrat';
+    src: url('/fonts/Montserrat-SemiBold.ttf') format('truetype');
+    font-weight: 600;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Montserrat';
+    src: url('/fonts/Montserrat-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-display: swap;
+  }
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  scroll-padding-top: var(--nav-offset);
+  min-height: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+:root {
+  --blue: #2563ff;
+  --dark-blue: #1340cc;
+  --light-blue: #e8eeff;
+  --bg: #f0f2f8;
+  --dark: #0a0a14;
+  --white: #ffffff;
+  --gray: #8892a4;
+
+  --black: #0f1117;
+  --cream: #edece4;
+  --cream-dark: #e2e1d8;
+  --gray-light: #c2c6d4;
+  --blue-pale: #dbeafe;
+  --blue-tint: #ccdcff;
+  --blue-deep: #122e6b;
+  --navy: #0f172a;
+  --text-muted: #64748b;
+
+  --section-width: 1280px;
+  --hero-inner-max: 1280px;
+
+  --surface-hero: #ffffff;
+  --surface-dark: #1b1d22;
+  --surface-card: #ffffff;
+
+  /* 폰트 — 제목(h1–h3): Paperlogy / 본문: 영문 Montserrat → 한글 나눔스퀘어 네오 */
+  --font-ko: 'Paperlogy', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  --font-en: 'Montserrat', system-ui, sans-serif;
+  --font-body: var(--font-en), 'Nanum Square Neo', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+
+  /* 레이아웃 — 유동 컨테이너 (max-width + 좌우 인셋 + 열 간격) */
+  --layout-max: 1280px;
+  --layout-edge: 80px;
+  --layout-gutter: 24px;
+  --container-max: 1280px;
+  --container-narrow: 1280px;
+  --section-y: clamp(28px, 3.2vw, 52px);
+  --section-y-tight: clamp(22px, 2.8vw, 44px);
+  --section-x: var(--layout-edge);
+  --hero-pad-top: 40px;
+  --hero-pad-bottom: clamp(44px, 6vh, 80px);
+  /* 카드 내부(다크 패널 등) */
+  --card-pad: clamp(28px, 3vw, 40px);
+  --section-padding-x: var(--layout-edge);
+  --section-padding-y: 72px;
+
+  /* 라디우스 */
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-xl: 24px;
+  --r-card: 45px;
+
+  /* 스크롤 앵커 여백 — 데스크톱은 사이드 네비 시각적 여유, 모바일은 최소 */
+  --nav-offset: 96px;
+}
+
+#root {
+  min-height: 100%;
+}
+
+/* 도트 사이드 네비 — 본문과 겹침 방지 (트랙 + pill 여유) */
+body.has-side-nav {
+  padding-right: 120px;
+}
+
+@media (max-width: 900px) {
+  body.has-side-nav {
+    padding-right: 0;
+  }
+}
+
+/* 우측 도트 + 세로선 네비 (cursor_prompt_dot_sidenav) */
+.side-nav {
+  position: fixed;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  pointer-events: none;
+}
+
+.side-nav__scroll-label {
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #8892a4;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  margin-bottom: 14px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.side-nav__track {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: all;
+}
+
+.side-nav__track-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  background: rgba(37, 99, 255, 0.15);
+  border-radius: 99px;
+}
+
+.side-nav__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 16px 0;
+  cursor: pointer;
+  z-index: 1;
+  text-decoration: none;
+  color: inherit;
+}
+
+.side-nav__dot {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid rgba(37, 99, 255, 0.25);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  flex-shrink: 0;
+}
+
+/* 활성 구간: 뒤 원형 헤일로가 끊김 없이 가볍게 바운스(펄스) */
+@keyframes sideNavHaloBounce {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  40% {
+    transform: scale(1.34);
+    opacity: 1;
+  }
+  65% {
+    transform: scale(1.08);
+    opacity: 0.88;
+  }
+}
+
+.side-nav__item.active .side-nav__dot::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  border-radius: 50%;
+  background: rgba(37, 99, 255, 0.16);
+  z-index: -1;
+  pointer-events: none;
+  animation: sideNavHaloBounce 2.1s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .side-nav__item.active .side-nav__dot::before {
+    animation: none;
+    opacity: 0.85;
+    transform: scale(1);
+  }
+}
+
+.side-nav__pill {
+  position: absolute;
+  right: 20px;
+  padding: 0;
+  font-size: 11px;
+  font-weight: 700;
+  color: #2563ff;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(4px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+  font-family: 'DM Sans', var(--font-en), system-ui, sans-serif;
+  text-shadow: 0 0 10px var(--bg);
+}
+
+.side-nav__item.active .side-nav__dot {
+  background: #2563ff;
+  border-color: #2563ff;
+  transform: scale(1.2);
+  box-shadow: 0 0 0 4px rgba(37, 99, 255, 0.12);
+}
+
+.side-nav__item.active .side-nav__pill {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.side-nav__item:hover .side-nav__pill {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.side-nav__item:hover .side-nav__dot {
+  border-color: #2563ff;
+}
+
+.side-nav__portfolio-label {
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #2563ff;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  margin-top: 14px;
+  font-weight: 700;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .side-nav {
+    display: none !important;
+  }
+}
+
+/* 모바일 하단 섹션 네비 — PC 사이드 네비와 동일 라벨, 가독성 강화 */
+.mobile-bottom-nav {
+  display: none;
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  right: auto;
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  z-index: 220;
+  width: calc(100% - 24px);
+  max-width: 400px;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 10px;
+  margin: 0;
+  background: rgba(15, 23, 42, 0.94);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  box-shadow:
+    0 14px 44px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  font-family: var(--font-en), system-ui, sans-serif;
+}
+
+@media (max-width: 900px) {
+  .mobile-bottom-nav {
+    display: flex !important;
+  }
+}
+
+.mobile-bottom-nav__item {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 5px;
+  margin: 0;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color 0.22s ease,
+    background 0.22s ease,
+    transform 0.18s ease;
+}
+
+.mobile-bottom-nav__item:active {
+  transform: scale(0.96);
+}
+
+.mobile-bottom-nav__item--active {
+  color: #fff;
+  background: rgba(37, 99, 255, 0.48);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.16),
+    0 0 0 1px rgba(37, 99, 255, 0.35);
+}
+
+.mobile-bottom-nav__icon {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+}
+
+.mobile-bottom-nav__label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1.15;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0.92;
+}
+
+.mobile-bottom-nav__item--active .mobile-bottom-nav__label {
+  opacity: 1;
+}
+
+@media (max-width: 480px) {
+  .mobile-bottom-nav {
+    width: calc(100% - 16px);
+    padding: 8px 6px;
+    gap: 3px;
+  }
+  .mobile-bottom-nav__icon {
+    width: 20px;
+    height: 20px;
+  }
+  .mobile-bottom-nav__label {
+    font-size: 8px;
+    letter-spacing: 0.04em;
+  }
+}
+
+.scroll-to-top-btn {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  min-height: 48px;
+}
+
+@media (max-width: 900px) {
+  .scroll-to-top-btn {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    min-height: 42px;
+  }
+
+  /* 하단 네비 여백은 푸터 배경으로 처리 — 본문 하단에 밝은 띠 방지 */
+  body:has(.mobile-bottom-nav) .site-main {
+    padding-bottom: 0;
+  }
+
+  body:has(.mobile-bottom-nav) .scroll-to-top-btn {
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
+    right: max(16px, env(safe-area-inset-right)) !important;
+  }
+}
+
+body {
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--black);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+  -webkit-tap-highlight-color: transparent;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/* 커스텀 커서 활성화 시에만 시스템 커서 숨김 — JS가 body에 클래스를 붙일 때만 적용 */
+body.custom-cursor-active,
+body.custom-cursor-active * {
+  cursor: none !important;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-ko), sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--black);
+}
+
+h4,
+h5,
+h6 {
+  font-family: var(--font-body);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--black);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--gray-light); border-radius: 2px; }
+
+/* 페이지 폭 제한 + 좌우 인셋 */
+.layout-frame {
+  width: 100%;
+  max-width: var(--layout-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--layout-edge);
+  padding-right: var(--layout-edge);
+  box-sizing: border-box;
+}
+
+.section-inner {
+  width: 100%;
+  max-width: var(--section-width);
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+.work-wrap {
+  width: 100%;
+  max-width: var(--section-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--layout-edge);
+  padding-right: var(--layout-edge);
+  box-sizing: border-box;
+}
+
+/* 모바일 · 태블릿: 마진/거터 축소 */
+@media (max-width: 1200px) {
+  :root {
+    --layout-edge: clamp(40px, 5vw, 64px);
+  }
+}
+
+/* 모바일 — 섹션 세로 여백·카드 패딩만 축소 (PC 토큰 유지) */
+@media (max-width: 768px) {
+  :root {
+    --layout-edge: 18px;
+    --layout-gutter: 14px;
+    --section-padding-x: 18px;
+    --section-padding-y: 40px;
+    --section-y: clamp(22px, 5vw, 40px);
+    --section-y-tight: clamp(18px, 4.5vw, 32px);
+    --hero-pad-top: 28px;
+    --hero-pad-bottom: clamp(24px, 6vw, 44px);
+    --nav-offset: 16px;
+    --card-pad: clamp(14px, 3.5vw, 24px);
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --section-padding-x: 14px;
+    --section-padding-y: 32px;
+    --layout-edge: clamp(12px, 3.8vw, 20px);
+    --section-y: clamp(18px, 4.8vw, 32px);
+    --section-y-tight: clamp(16px, 4vw, 28px);
+    --card-pad: clamp(12px, 3.2vw, 20px);
+  }
+}
